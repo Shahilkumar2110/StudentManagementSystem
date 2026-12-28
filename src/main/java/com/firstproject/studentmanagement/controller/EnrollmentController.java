@@ -88,7 +88,7 @@ public class EnrollmentController {
         enrollmentService.enrollStudentToCourses((enrollmentDTO));
 
         redirectAttributes.addAttribute("message","Enrollment successfully.");
-        log.info("Post enrollments.enrollCourse -enroll successfull.");
+        log.info("Post enrollments/enrollCourse -enroll successfully.");
         return "redirect:/enrollments/enrollmentList";
     }
 

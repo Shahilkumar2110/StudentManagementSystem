@@ -1,7 +1,6 @@
 package com.firstproject.studentmanagement.controller;
 
 import com.firstproject.studentmanagement.dto.CourseDTO;
-import com.firstproject.studentmanagement.exception.GlobalExceptionHandler;
 import com.firstproject.studentmanagement.service.CourseService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -37,7 +36,8 @@ public class CourseController {
 
 
     @GetMapping("/list")
-    public String listCourses(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue="3") int size,
+    public String listCourses(@RequestParam(defaultValue = "0") int page,
+                              @RequestParam(defaultValue="3") int size,
                               Model model,
                               @RequestParam(value="message" ,required =false) String message ){
         log.info("Get /course/list -showing course list page");
@@ -45,10 +45,10 @@ public class CourseController {
         Page<CourseDTO> courses= courseService.getCourses(page,size);
         model.addAttribute("courses",courses);
         model.addAttribute("message",message);
-        return "Courses";
+        return "courses";
     }
 
-    @PostMapping
+    @PostMapping("/save")
     public String createCourse(@Valid @ModelAttribute("courseDto") CourseDTO courseDTO,
                                BindingResult bindingResult,
                                Model model,

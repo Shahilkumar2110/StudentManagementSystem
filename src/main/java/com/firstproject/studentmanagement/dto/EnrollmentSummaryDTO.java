@@ -11,7 +11,7 @@ public class EnrollmentSummaryDTO {
     private String studentName;
     private String email;
     private int courseCount;
-    private BigDecimal totatFee;
+    private BigDecimal totalFee;
     private List<CourseDTO> courseList=new ArrayList<>();
 
 
@@ -55,11 +55,11 @@ public class EnrollmentSummaryDTO {
         this.courseCount = courseCount;
     }
 
-    public BigDecimal getTotatFee() {
-        return totatFee;
+    public BigDecimal getTotalFee() {
+        return totalFee;
     }
 
-    public void setTotatFee(BigDecimal totatFee) {
-        this.totatFee = totatFee;
+    public void setTotalFee(BigDecimal totatFee) {
+        this.totalFee = totatFee;
     }
 }

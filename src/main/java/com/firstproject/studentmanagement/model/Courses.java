@@ -38,6 +38,7 @@ public class Courses {
     @PrePersist
     public void onCreate(){
         createdAt=LocalDateTime.now();
+        this.active=true;
     }
 
 

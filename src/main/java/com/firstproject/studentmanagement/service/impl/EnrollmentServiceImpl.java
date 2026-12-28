@@ -93,7 +93,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
                             map(enrollment->enrollment.getCourse().getFee())
                             .filter(fee ->fee!=null)
                             .reduce(BigDecimal.ZERO,BigDecimal::add);
-                    dto.setTotatFee(totalFee);
+                    dto.setTotalFee(totalFee);
                     return dto;
                 });
     }
@@ -116,7 +116,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
                             map(enrollment->enrollment.getCourse().getFee())
                             .filter(fee ->fee!=null)
                             .reduce(BigDecimal.ZERO,BigDecimal::add);
-                    dto.setTotatFee(totalFee);
+                    dto.setTotalFee(totalFee);
 
                     List<CourseDTO> courseList=student.getEnrollments().stream()
                             .map(enrollment->enrollment.getCourse())
@@ -151,7 +151,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
                             map(enrollment->enrollment.getCourse().getFee())
                             .filter(fee ->fee!=null)
                             .reduce(BigDecimal.ZERO,BigDecimal::add);
-                    dto.setTotatFee(totalFee);
+                    dto.setTotalFee(totalFee);
                     return dto;
                 }).get().toList();
     }
