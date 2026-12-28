@@ -37,7 +37,7 @@ public class CourseController {
 
 
     @GetMapping("/list")
-    public String listCourses(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue="5") int size,
+    public String listCourses(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue="3") int size,
                               Model model,
                               @RequestParam(value="message" ,required =false) String message ){
         log.info("Get /course/list -showing course list page");

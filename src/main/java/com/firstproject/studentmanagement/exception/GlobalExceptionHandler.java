@@ -10,25 +10,24 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
-
 @ControllerAdvice
 public class GlobalExceptionHandler {
-
-    private static final Logger log= LoggerFactory.getLogger(GlobalExceptionHandler.class);
-
-    @ExceptionHandler(CsrfException.class)
-    public String csrfExceptionHandler(CsrfException ex,RedirectAttributes redirectAttributes){
-        log.warn("CSRF validation failed",ex.getMessage());
-        redirectAttributes.addFlashAttribute("message","Session expired, please log in again.");
-
-        return "redirect:/login";
-    }
-
-    @ExceptionHandler(Exception.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public String genericExceptionHandler(Exception ex){
-        log.error("Something went wrong",ex);
-        return "500";
-    }
+	
+	private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+	
+	@ExceptionHandler(CsrfException.class)
+	public String csrfExceptionHandler(CsrfException ex, RedirectAttributes redirectAttributes) {
+		log.warn("CSRF validation failed", ex.getMessage());
+		redirectAttributes.addFlashAttribute("message", "Session expired, please log in again.");
+		return "redirect:/login";
+	}
+	
+	
+	@ExceptionHandler(Exception.class)
+	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+	public String genericExceptionHandler(Exception ex) {
+		log.error("Something went wrong", ex);
+		return "500";
+	}
 
 }

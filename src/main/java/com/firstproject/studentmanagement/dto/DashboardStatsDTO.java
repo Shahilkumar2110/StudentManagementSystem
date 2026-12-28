@@ -2,7 +2,7 @@ package com.firstproject.studentmanagement.dto;
 
 public class DashboardStatsDTO {
 
-    private long totalStudent;
+    private long totalStudents;
     private long totalCourses;
     private String topPerformingCourse;
     private long studentsEnrolledThisMonth;
@@ -32,11 +32,11 @@ public class DashboardStatsDTO {
         this.totalCourses = totalCourses;
     }
 
-    public long getTotalStudent() {
-        return totalStudent;
-    }
+   public long getTotalStudents() {
+    return totalStudents;
+}
 
-    public void setTotalStudent(long totalStudent) {
-        this.totalStudent = totalStudent;
-    }
+public void setTotalStudents(long totalStudents) {
+    this.totalStudents = totalStudents;
+}
 }

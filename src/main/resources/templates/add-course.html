@@ -24,7 +24,7 @@
                     <i class="bi bi-plus-circle me-1"></i> Course Details
                 </div>
                 <div class="card-body">
-                    <form th:action="@{/course}" th:object="${courseDto}" method="post">
+                    <form th:action="@{/course/save}" th:object="${courseDto}" method="post">
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <label for="courseName" class="form-label">Course Name</label>

@@ -50,7 +50,7 @@ public class DashboardServiceImpl implements DashBoardService {
 
         DashboardStatsDTO dashboardStatsDTO=new DashboardStatsDTO();
         dashboardStatsDTO.setTotalCourses(totalCourse);
-        dashboardStatsDTO.setTotalStudent(totalStudent);
+        dashboardStatsDTO.setTotalStudents(totalStudent);
         dashboardStatsDTO.setStudentsEnrolledThisMonth(studentEnrolledThisMonth);
         dashboardStatsDTO.setTopPerformingCourse(topPerformingCourse);
 
