@@ -3,6 +3,8 @@ package com.firstproject.studentmanagement.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 
 @Entity
@@ -39,9 +41,17 @@ public class Students {
         active =true;
     }
 
+    @OneToMany(mappedBy="student", cascade=CascadeType.ALL,orphanRemoval = true)
+    private Set<Enrollment> enrollments=new HashSet<>();
 
 
+    public Set<Enrollment> getEnrollments() {
+        return enrollments;
+    }
 
+    public void setEnrollments(Set<Enrollment> enrollments) {
+        this.enrollments = enrollments;
+    }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;

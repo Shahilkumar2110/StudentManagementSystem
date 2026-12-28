@@ -13,6 +13,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 @Transactional
 public class CourseServiceImpl implements CourseService {
@@ -81,6 +84,15 @@ public class CourseServiceImpl implements CourseService {
     @Override
     public boolean existsByCourseCodeAndIdNot(String code,Long id){
         return courseRepository.existsByCourseCodeIgnoreCaseAndIdNot(code,id);
+    }
+
+
+    @Override
+    public List<CourseDTO> getAllCourses() {
+
+        return courseRepository.findByActiveTrue(Sort.by("courseName")).stream()
+                .map(course->mapper.map(course,CourseDTO.class))
+                .collect(Collectors.toList());
     }
 
 

@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name="courses")
@@ -37,6 +39,11 @@ public class Courses {
     public void onCreate(){
         createdAt=LocalDateTime.now();
     }
+
+
+
+    @OneToMany(mappedBy = "course",cascade=CascadeType.ALL, orphanRemoval = true)
+    private Set<Enrollment> enrollment=new HashSet<>();
 
 
 
@@ -103,5 +110,14 @@ public class Courses {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+
+    public Set<Enrollment> getEnrollment() {
+        return enrollment;
+    }
+
+    public void setEnrollment(Set<Enrollment> enrollmen) {
+        this.enrollment = enrollmen;
     }
 }

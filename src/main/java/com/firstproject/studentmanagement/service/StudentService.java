@@ -1,8 +1,12 @@
 package com.firstproject.studentmanagement.service;
 
+import com.firstproject.studentmanagement.dto.CourseDTO;
+import com.firstproject.studentmanagement.dto.EnrollmentSummaryDTO;
 import com.firstproject.studentmanagement.dto.StudentDTO;
 import com.firstproject.studentmanagement.model.Students;
 import org.springframework.data.domain.Page;
+
+import java.util.List;
 
 public interface StudentService {
 
@@ -17,6 +21,7 @@ public interface StudentService {
     boolean existsByEmailIgnoreCaseAndIdNot(String email, Long id);
     StudentDTO updateStudent(Long id,StudentDTO studentDTO);
 
+    List<StudentDTO> getAllStudent();
 
 
 }

@@ -3,8 +3,10 @@ package com.firstproject.studentmanagement.repository;
 import com.firstproject.studentmanagement.model.Courses;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 
 
 public interface CourseRepository extends JpaRepository<Courses,Long> {
@@ -14,5 +16,8 @@ public interface CourseRepository extends JpaRepository<Courses,Long> {
 
 
     Page<Courses> findByActiveTrue(Pageable pageable);
+
+    List<Courses> findByActiveTrue(Sort sort);
+
 
 }
